@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03o_neutral_run_dgp2_lower.r
 # PURPOSE: Neutral simulation — DGP 2 (Beta mild) LOWER-BOUNDARY outcomes
-#          Run as Scenario B, after DGP2 boundary upper finishes
+#          Run as Job B, after DGP2 boundary upper finishes
 #
 # TRUE DGP: Beta distribution with phi_prec=20 (mild misspecification)
 # INTERCEPT: -1.50 — mu ≈ plogis(-1.50) = 0.18

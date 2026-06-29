@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03i_neutral_run_dgp3.r
 # PURPOSE: Neutral simulation — DGP 3: True model = Beta (severe misspec)
-#          Run on Machine C, or after DGP2 finishes on Machine B
+#          Run on Job C, or after DGP2 finishes on Job B
 # ==============================================================================
 
 setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
@@ -19,7 +19,7 @@ mod_sp_beta    <- cmdstan_model("03_stan/spatial_beta_robust.stan",
 cat("Done.\n\n")
 
 cat("================================================\n")
-cat("NEUTRAL SIM — MACHINE C — DGP 3: Beta Severe\n")
+cat("NEUTRAL SIM — JOB C — DGP 3: Beta Severe\n")
 cat("================================================\n")
 
 run_neutral_simulation(SCENARIO_SET=3, output_suffix="dgp3")

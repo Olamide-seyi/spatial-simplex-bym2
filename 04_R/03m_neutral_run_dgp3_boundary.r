@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03m_neutral_run_dgp3_boundary.r
 # PURPOSE: Neutral simulation — DGP 3 (Beta severe) with BOUNDARY-SKEWED outcomes
-#          Run on Machine C, or after DGP2 boundary finishes on Machine B
+#          Run on Job C, or after DGP2 boundary finishes on Job B
 #
 # WHY THIS SCENARIO EXISTS:
 #   Tests robustness of the spatial simplex model under SEVERE Beta

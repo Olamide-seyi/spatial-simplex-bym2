@@ -9,8 +9,8 @@
 #   This is the standard approach in methods papers (Ferrari & Cribari-Neto
 #   2004, Zhang et al. 2016, Morris et al. 2019).
 #
-#   Contrast with 03a_sim_core.r (applied simulation) which uses 20
-#   CRT-specific covariates mirroring the Oyo/Kwara immunisation context.
+#   This differs from an applied simulation, which would instead use
+#   covariates mirroring a specific dataset's structure.
 #
 # COVARIATES (4 generic predictors — no application context):
 #   x1 ~ N(0, 1)          continuous
@@ -44,9 +44,9 @@
 #   neutral_spatial_effects_dgp[1/2/3].csv
 #
 # TO RUN:
-#   source("04_R/03g_neutral_run_dgp1.r")   <- Machine A
-#   source("04_R/03h_neutral_run_dgp2.r")   <- Machine B
-#   source("04_R/03i_neutral_run_dgp3.r")   <- Machine C or after DGP2
+#   source("04_R/03g_neutral_run_dgp1.r")   <- Job A
+#   source("04_R/03h_neutral_run_dgp2.r")   <- Job B
+#   source("04_R/03i_neutral_run_dgp3.r")   <- Job C or after DGP2
 #
 # TO COMBINE:
 #   source("04_R/03j_neutral_combine_plot.r")

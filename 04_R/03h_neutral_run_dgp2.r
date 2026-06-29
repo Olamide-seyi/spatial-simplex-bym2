@@ -1,10 +1,10 @@
 # ==============================================================================
 # FILE: 04_R/03h_neutral_run_dgp2.r
 # PURPOSE: Neutral simulation — DGP 2: True model = Beta (mild misspec)
-#          Run on Machine B
+#          Run on Job B
 #
-# SETUP ON MACHINE B:
-#   git clone https://github.com/Olamide-seyi/spatial-simplex-phd.git
+# SETUP:
+#   git clone https://github.com/Olamide-seyi/spatial-simplex-bym2.git
 #   Then: source("04_R/03h_neutral_run_dgp2.r")
 # ==============================================================================
 
@@ -23,7 +23,7 @@ mod_sp_beta    <- cmdstan_model("03_stan/spatial_beta_robust.stan",
 cat("Done.\n\n")
 
 cat("================================================\n")
-cat("NEUTRAL SIM — MACHINE B — DGP 2: Beta Mild\n")
+cat("NEUTRAL SIM — JOB B — DGP 2: Beta Mild\n")
 cat("================================================\n")
 
 run_neutral_simulation(SCENARIO_SET=2, output_suffix="dgp2")

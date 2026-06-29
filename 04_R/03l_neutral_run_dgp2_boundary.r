@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03l_neutral_run_dgp2_boundary.r
 # PURPOSE: Neutral simulation — DGP 2 (Beta mild) with BOUNDARY-SKEWED outcomes
-#          Run as Scenario B, after DGP2 standard finishes
+#          Run as Job B, after DGP2 standard finishes
 #
 # WHY THIS SCENARIO EXISTS:
 #   Tests robustness of the spatial simplex model under mild Beta

@@ -40,13 +40,16 @@ Scripts in `04_R/` are numbered and intended to be run in order. Each Stan
 model in `03_stan/` is called from the correspondingly-named R script.
 Model fitting requires `cmdstanr` or `rstan`.
 
-- **Simulation study** (`03b`–`03t`): three DGP scenarios (spatial simplex,
+- **Simulation study** (`03f`–`03t`): three DGP scenarios (spatial simplex,
   mild beta misspecification, severe beta misspecification) are each run
   under several configurations — standard, boundary-skewed, lower-boundary,
   heteroskedastic, contamination, and an irregular-graph (Africa-topology)
-  variant — then combined and summarised. The simulation is computationally
-  intensive; scripts are split by scenario so they can be run independently
-  (in parallel across machines/processes, or sequentially on one).
+  variant — then combined and summarised. All scenarios use the same four
+  generic, application-free covariates (see `03f_neutral_sim_core.r`) so
+  that conclusions about model performance generalise beyond any single
+  dataset. The simulation is computationally intensive; scripts are split
+  by scenario so they can be run as independent jobs (e.g. separate HPC
+  array tasks, parallel processes, or sequentially on one machine).
 - **Africa application** (`07`–`09b`): `07_africa_data_prep.r` builds the
   analysis-ready dataset and Stan inputs from the raw/source files in
   `02_data/`; `08_africa_fit_models.r` and `08b_africa_hetero_fit.r` fit the

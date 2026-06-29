@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03g_neutral_run_dgp1.r
 # PURPOSE: Neutral simulation — DGP 1: True model = Spatial Simplex
-#          Run on Machine A
+#          Run on Job A
 #
 # This answers: "Does the spatial simplex model correctly recover parameters
 #               when it is the true data-generating model?"
@@ -25,7 +25,7 @@ mod_sp_beta    <- cmdstan_model("03_stan/spatial_beta_robust.stan",
 cat("Done.\n\n")
 
 cat("================================================\n")
-cat("NEUTRAL SIM — MACHINE A — DGP 1: Spatial Simplex\n")
+cat("NEUTRAL SIM — JOB A — DGP 1: Spatial Simplex\n")
 cat("================================================\n")
 cat(sprintf("N_REPS=%d | WARMUP=%d | ITER=%d | CHAINS=%d\n",
             N_REPS, WARMUP, ITER, CHAINS))

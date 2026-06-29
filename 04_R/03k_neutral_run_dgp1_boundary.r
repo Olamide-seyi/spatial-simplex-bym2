@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03k_neutral_run_dgp1_boundary.r
 # PURPOSE: Neutral simulation — DGP 1 (Simplex) with BOUNDARY-SKEWED outcomes
-#          Run on Machine A
+#          Run on Job A
 #
 # WHY THIS SCENARIO EXISTS:
 #   Standard neutral simulation used intercept=0.00 (mu≈0.50). Near mu=0.50

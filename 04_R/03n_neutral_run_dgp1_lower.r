@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03n_neutral_run_dgp1_lower.r
 # PURPOSE: Neutral simulation — DGP 1 (Simplex) LOWER-BOUNDARY outcomes
-#          Run on Machine A after DGP1 boundary upper finishes
+#          Run on Job A after DGP1 boundary upper finishes
 #
 # SCIENTIFIC RATIONALE:
 #   The simplex variance function V(mu) = mu^3*(1-mu)^3 is symmetric around
