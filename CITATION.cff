@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code or data, please cite this repository. A citation for
+  the published paper will be added here once available.
+type: software
+title: "spatial-simplex-bym2: Spatial simplex regression for bounded areal outcomes"
+authors:
+  - family-names: Akeboi
+    given-names: Olamide
+    affiliation: >-
+      Department of Statistics, Federal University of Technology, Akure
+      (FUTA); African Institute of Modelling and Analytics
+date-released: "2026-06-29"
+url: "https://github.com/Olamide-seyi/spatial-simplex-bym2"
+repository-code: "https://github.com/Olamide-seyi/spatial-simplex-bym2"
+license: MIT
+keywords:
+  - spatial statistics
+  - simplex regression
+  - beta regression
+  - BYM2
+  - Bayesian hierarchical models
+  - Stan
+  - areal data
+  - under-5 mortality

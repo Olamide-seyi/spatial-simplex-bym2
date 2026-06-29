@@ -65,14 +65,21 @@ is computationally intensive and was originally run on an HPC cluster (see
 
 ## License
 
-Code (Stan models, R scripts) is released under the MIT License (see
-`LICENSE`). Third-party data retain their original source licenses.
+This repository uses two licenses, since a software license doesn't map
+cleanly onto datasets:
+
+- **Code** (`03_stan/`, `04_R/`) — [MIT License](LICENSE).
+- **Data** (`02_data/`) — [CC BY 4.0](LICENSE-DATA.md), requires attribution.
+
+Third-party source data (World Bank, Natural Earth) retain their original
+terms; see `LICENSE-DATA.md` for details.
 
 ## Citation
 
 A full citation for the published paper will be added here once available.
-In the meantime, please cite this repository directly if you use the code,
-e.g.:
+In the meantime, please cite this repository directly if you use the code
+or data. A machine-readable citation is provided in `CITATION.cff`
+(GitHub renders this as a "Cite this repository" button), or cite manually:
 
 > Akeboi, O. (2026). *Spatial simplex regression for bounded areal outcomes*
 > [Code and data]. https://github.com/Olamide-seyi/spatial-simplex-bym2
