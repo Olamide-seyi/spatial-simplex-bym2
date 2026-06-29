@@ -34,18 +34,6 @@ This is a reproducibility companion repo, not the full PhD project archive.
 - `hpc_jobs/` — SLURM submission scripts used to run the simulation study on
   a compute cluster.
 
-## What's not here
-
-- The manuscript itself (LaTeX source or PDF). Until the paper is published
-  and the journal's self-archiving policy is confirmed, the typeset text
-  isn't included here.
-- Data from an earlier phase of this project (a cluster randomised trial in
-  Oyo/Kwara States, Nigeria) — that involves human-subjects data and is out
-  of scope for this repository.
-- Large third-party boundary shapefiles (Natural Earth) not directly used by
-  the analysis; see [naturalearthdata.com](https://www.naturalearthdata.com/)
-  if you need them.
-
 ## Reproducing the analysis
 
 Scripts in `04_R/` are numbered and intended to be run in order: data
