@@ -1,14 +1,15 @@
 # ==============================================================================
 # FILE: 04_R/03h_neutral_run_dgp2.r
 # PURPOSE: Neutral simulation — DGP 2: True model = Beta (mild misspec)
-#          Run on Laptop 2
+#          Run on Machine B
 #
-# SETUP ON LAPTOP 2:
+# SETUP ON MACHINE B:
 #   git clone https://github.com/Olamide-seyi/spatial-simplex-phd.git
 #   Then: source("04_R/03h_neutral_run_dgp2.r")
 # ==============================================================================
 
-setwd("~/project-malaria/PhD_Spatial_Simplex_pcprior_neutral_sim")   # adjust if needed
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 #system("caffeinate -i -w $PPID &", wait=FALSE,
 #       ignore.stdout=TRUE, ignore.stderr=TRUE)
 
@@ -22,7 +23,7 @@ mod_sp_beta    <- cmdstan_model("03_stan/spatial_beta_robust.stan",
 cat("Done.\n\n")
 
 cat("================================================\n")
-cat("NEUTRAL SIM — LAPTOP 2 — DGP 2: Beta Mild\n")
+cat("NEUTRAL SIM — MACHINE B — DGP 2: Beta Mild\n")
 cat("================================================\n")
 
 run_neutral_simulation(SCENARIO_SET=2, output_suffix="dgp2")

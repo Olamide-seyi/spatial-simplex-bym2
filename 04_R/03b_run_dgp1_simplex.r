@@ -1,13 +1,13 @@
 # ==============================================================================
 # FILE: 04_R/03b_run_dgp1_simplex.r
 # PURPOSE: Run DGP Scenario 1 — True DGP = Spatial Simplex
-#          Run this on YOUR MacBook (Laptop 1)
+#          Run as Scenario A (intended for a dedicated machine/process)
 #
 # THIS TESTS: Does the spatial simplex model correctly recover parameters
 #             when it is the true data-generating model?
-#             This is the PRIMARY result of your PhD paper.
+#             This is the PRIMARY result of this paper.
 #
-# ESTIMATED RUNTIME: ~14 days running continuously on a MacBook Pro
+# ESTIMATED RUNTIME: ~14 days running continuously on a single machine
 #
 # HOW TO RUN:
 #   1. Open this file in RStudio
@@ -24,7 +24,8 @@
 #       Do NOT delete the CSV files between restarts.
 # ==============================================================================
 
-setwd("~/Documents/PhD_Spatial_Simplex_Updated_v2")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 
 # Prevent macOS from sleeping during long simulation run
 system("caffeinate -i -w $PPID &", wait=FALSE, ignore.stdout=TRUE, ignore.stderr=TRUE)
@@ -42,7 +43,7 @@ mod_sp_beta    <- cmdstan_model("03_stan/spatial_beta_robust.stan",
 cat("Done.\n\n")
 
 cat("====================================================\n")
-cat("LAPTOP 1 — DGP 1: True DGP = Spatial Simplex\n")
+cat("MACHINE A — DGP 1: True DGP = Spatial Simplex\n")
 cat("====================================================\n")
 cat(sprintf("Config: %d reps | Warmup=%d | Iter=%d | Chains=%d\n",
             N_REPS, WARMUP, ITER, CHAINS))

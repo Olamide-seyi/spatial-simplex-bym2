@@ -120,7 +120,7 @@ print_diagnostics <- function(fit, label) {
   td_pct   <- round(100 * sum(diag$num_max_treedepth) /
                       (CHAINS * (WARMUP + ITER)), 1)
   div_tot  <- sum(diag$num_divergent)
-  
+
   cat(sprintf("  [%s] Rhat_max=%.3f | ESS_min=%.0f | treedepth%%=%.1f | diverg=%d\n",
               label, rhat_max, ess_min, td_pct, div_tot))
   if (rhat_max > 1.01)  cat("  *** WARNING: Rhat > 1.01 — not converged\n")

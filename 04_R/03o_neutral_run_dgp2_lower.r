@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03o_neutral_run_dgp2_lower.r
 # PURPOSE: Neutral simulation — DGP 2 (Beta mild) LOWER-BOUNDARY outcomes
-#          Run on Laptop 2 after DGP2 boundary upper finishes
+#          Run as Scenario B, after DGP2 boundary upper finishes
 #
 # TRUE DGP: Beta distribution with phi_prec=20 (mild misspecification)
 # INTERCEPT: -1.50 — mu ≈ plogis(-1.50) = 0.18
@@ -10,7 +10,8 @@
 # ESTIMATED RUNTIME: ~3-4 days
 # ==============================================================================
 
-setwd("~/Documents/PhD_Spatial_Simplex_Updated_v3")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 system("caffeinate -i", wait=FALSE, ignore.stdout=TRUE, ignore.stderr=TRUE)
 
 source("04_R/03f_neutral_sim_core.r")

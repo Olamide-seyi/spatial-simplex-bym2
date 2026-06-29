@@ -1,16 +1,12 @@
 # ==============================================================================
-# FILE: 04_R/07_africa_data_prep_FIXED.r
+# FILE: 04_R/07_africa_data_prep.r
 # PURPOSE: Data preparation for Africa U5MR application
-#          FIX APPLIED: Ensure u5mr_prop = u5mr_per1000 / 1000 for ALL rows.
-#          Five countries (COD, COG, EGY, GMB, SOM) had the raw rate stored
-#          in u5mr_prop instead of the proportion. This corrupted the Stan data
-#          list with y-values > 1, which broke the simplex (and beta) likelihood
-#          and caused the catastrophic treedepth blow-up.
-#
-# WHAT CHANGED vs 07_africa_data_prep.r:
-#   Line 47-50: Explicit recomputation of u5mr_prop from u5mr_per1000,
-#               replacing any raw-rate values that survived into the column.
-#               A hard assertion then guards against future reintroduction.
+#          NOTE: u5mr_prop is recomputed as u5mr_per1000 / 1000 for ALL rows
+#          rather than trusted as-is. An earlier version of the source data
+#          had five countries (COD, COG, EGY, GMB, SOM) with the raw rate
+#          stored in u5mr_prop instead of the proportion, which corrupted
+#          the Stan data with y-values > 1 and broke the simplex/beta
+#          likelihood. A hard assertion guards against this recurring.
 #
 # INPUTS  (from 02_data/processed/):
 #   africa_u5mr_wb2022.csv
@@ -35,7 +31,7 @@ suppressPackageStartupMessages({
   library(jsonlite)
 })
 
-cat("====== 07_africa_data_prep_FIXED.r ======\n\n")
+cat("====== 07_africa_data_prep.r ======\n\n")
 
 # ------------------------------------------------------------------------------
 # 1. Load World Bank data
@@ -185,5 +181,5 @@ cat(sprintf("                   Urbanisation, Fertility, Female education\n"))
 cat(sprintf("  Spatial units:   %d countries, %d adjacency edges\n",
             csr$Q_count, csr$Q_n))
 
-cat("\n====== 07_africa_data_prep_FIXED.r complete ======\n")
-cat("Next: source('04_R/08_africa_fit_models_FIXED.r')\n")
+cat("\n====== 07_africa_data_prep.r complete ======\n")
+cat("Next: source('04_R/08_africa_fit_models.r')\n")

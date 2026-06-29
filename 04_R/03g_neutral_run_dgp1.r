@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03g_neutral_run_dgp1.r
 # PURPOSE: Neutral simulation — DGP 1: True model = Spatial Simplex
-#          Run on Laptop 1 (your MacBook)
+#          Run on Machine A
 #
 # This answers: "Does the spatial simplex model correctly recover parameters
 #               when it is the true data-generating model?"
@@ -10,7 +10,8 @@
 # ESTIMATED RUNTIME: ~2 days (vs ~14 days for applied simulation)
 # ==============================================================================
 
-setwd("~/project-malaria/PhD_Spatial_Simplex_pcprior_neutral_sim")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 #system("caffeinate -i -w $PPID &", wait=FALSE,
 #       ignore.stdout=TRUE, ignore.stderr=TRUE)
 
@@ -24,7 +25,7 @@ mod_sp_beta    <- cmdstan_model("03_stan/spatial_beta_robust.stan",
 cat("Done.\n\n")
 
 cat("================================================\n")
-cat("NEUTRAL SIM — LAPTOP 1 — DGP 1: Spatial Simplex\n")
+cat("NEUTRAL SIM — MACHINE A — DGP 1: Spatial Simplex\n")
 cat("================================================\n")
 cat(sprintf("N_REPS=%d | WARMUP=%d | ITER=%d | CHAINS=%d\n",
             N_REPS, WARMUP, ITER, CHAINS))

@@ -1,5 +1,0 @@
-Model,RMSE,ELPD_LOO,SE_LOO,p_LOO,Delta_ELPD,Delta_SE,CRPS
-Spatial Simplex (BYM2),0.02173,131.88,6.93,15.5,NA,NA,0.01549
-Spatial Beta (BYM2),0.01823,135.18,5.36,8.3,3.31,8.75,0.00996
-Non-spatial Simplex,0.02393,NA,NA,NA,NA,NA,NA
-Non-spatial Beta,0.01937,NA,NA,NA,NA,NA,NA

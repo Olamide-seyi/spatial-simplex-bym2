@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03m_neutral_run_dgp3_boundary.r
 # PURPOSE: Neutral simulation — DGP 3 (Beta severe) with BOUNDARY-SKEWED outcomes
-#          Run on Laptop 3, or after DGP2 boundary finishes on Laptop 2
+#          Run on Machine C, or after DGP2 boundary finishes on Machine B
 #
 # WHY THIS SCENARIO EXISTS:
 #   Tests robustness of the spatial simplex model under SEVERE Beta
@@ -17,7 +17,8 @@
 # ESTIMATED RUNTIME: ~3-4 days
 # ==============================================================================
 
-setwd("/hpc/home/hpcuser001/project-malaria/PhD_Spatial_Simplex_pcprior_neutral_sim")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 #system("caffeinate -i", wait=FALSE, ignore.stdout=TRUE, ignore.stderr=TRUE)
 
 source("04_R/03f_neutral_sim_core.r")

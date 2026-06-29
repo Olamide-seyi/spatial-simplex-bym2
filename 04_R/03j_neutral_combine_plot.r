@@ -26,7 +26,8 @@
 #   supp_tab_01_coef_detail.tex / .csv -- Per-coefficient detail table
 # ==============================================================================
 
-setwd("~/Documents/PhD_Spatial_Simplex_pcprior_neutral_sim")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 
 suppressPackageStartupMessages({
   library(readr); library(dplyr); library(tidyr); library(ggplot2)

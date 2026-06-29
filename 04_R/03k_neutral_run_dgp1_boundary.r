@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03k_neutral_run_dgp1_boundary.r
 # PURPOSE: Neutral simulation — DGP 1 (Simplex) with BOUNDARY-SKEWED outcomes
-#          Run on Laptop 1 (your MacBook)
+#          Run on Machine A
 #
 # WHY THIS SCENARIO EXISTS:
 #   Standard neutral simulation used intercept=0.00 (mu≈0.50). Near mu=0.50
@@ -17,7 +17,8 @@
 # ESTIMATED RUNTIME: ~3-4 days
 # ==============================================================================
 
-setwd("~/Documents/PhD_Spatial_Simplex_pcprior_neutral_sim")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 system("caffeinate -i", wait=FALSE, ignore.stdout=TRUE, ignore.stderr=TRUE)
 
 source("04_R/03f_neutral_sim_core.r")

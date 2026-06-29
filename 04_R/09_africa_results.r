@@ -25,7 +25,8 @@
 #   africa_tab_04_convergence.tex/.csv   -- Convergence diagnostics (Rhat, ESS)
 # ==============================================================================
 
-setwd("~/Documents/PhD_Spatial_Simplex_pcprior_neutral_sim")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 
 suppressPackageStartupMessages({
   library(cmdstanr)

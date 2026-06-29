@@ -23,25 +23,35 @@ This is a reproducibility companion repo, not the full PhD project archive.
   and spatial beta models fit to the Africa application
   (`*_bym2_africa.stan`), and their train/test variants used in the
   simulation study (`*_robust.stan`).
-- `04_R/` — R scripts for data preparation, the simulation study, model
-  fitting, model comparison, and figure generation, run in numbered order.
-- `02_data/` — processed Africa under-5-mortality data and spatial adjacency
-  structure, the World Bank indicator source files, synthetic data used to
-  validate the simulation pipeline, and a small country-boundary shapefile.
-- `05_results/` — the paper's figures and summary result tables. Raw
-  per-replicate simulation output (tens of MB, ~6,400 replicate datasets) is
-  not included here; the scripts in `04_R/` regenerate it.
-- `hpc_jobs/` — SLURM submission scripts used to run the simulation study on
-  a compute cluster.
+- `04_R/` — R scripts for the simulation study and the Africa application,
+  run in numbered order (see *Reproducing the analysis* below). This is a
+  code-only repository: no figures, tables, or other generated output are
+  committed here. Running the scripts regenerates everything.
+- `02_data/` — only the data that the scripts in `04_R/` cannot regenerate
+  themselves: the World Bank indicator source files, the Africa
+  under-5-mortality and spatial-adjacency inputs, and a small
+  country-boundary shapefile. Intermediate and output files produced by the
+  scripts (model-ready `.rds`/`.csv` files, simulated datasets) are not
+  included; running `04_R/07_africa_data_prep.r` regenerates them.
 
 ## Reproducing the analysis
 
-Scripts in `04_R/` are numbered and intended to be run in order: data
-preparation, simulation, model fitting, model comparison, then plotting.
-Each Stan model in `03_stan/` is called from the correspondingly-named R
-script. Model fitting requires `cmdstanr` or `rstan`; the simulation study
-is computationally intensive and was originally run on an HPC cluster (see
-`hpc_jobs/`).
+Scripts in `04_R/` are numbered and intended to be run in order. Each Stan
+model in `03_stan/` is called from the correspondingly-named R script.
+Model fitting requires `cmdstanr` or `rstan`.
+
+- **Simulation study** (`03b`–`03t`): three DGP scenarios (spatial simplex,
+  mild beta misspecification, severe beta misspecification) are each run
+  under several configurations — standard, boundary-skewed, lower-boundary,
+  heteroskedastic, contamination, and an irregular-graph (Africa-topology)
+  variant — then combined and summarised. The simulation is computationally
+  intensive; scripts are split by scenario so they can be run independently
+  (in parallel across machines/processes, or sequentially on one).
+- **Africa application** (`07`–`09b`): `07_africa_data_prep.r` builds the
+  analysis-ready dataset and Stan inputs from the raw/source files in
+  `02_data/`; `08_africa_fit_models.r` and `08b_africa_hetero_fit.r` fit the
+  spatial simplex, spatial beta, and heteroskedastic models; `09_africa_results.r`
+  and `09b_africa_loo_diagnostics.r` produce model comparison and diagnostics.
 
 ## Data sources
 

@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03r_neutral_run_contamination.r
 # PURPOSE: Neutral simulation — OUTLIER CONTAMINATION scenario
-#          Run on any available laptop
+#          Run on any available machine
 #
 # SCIENTIFIC RATIONALE:
 #   Real proportion data often contains anomalous observations — wards with
@@ -37,7 +37,8 @@
 # ESTIMATED RUNTIME: ~1 day (only Medium sample)
 # ==============================================================================
 
-setwd("~/Documents/PhD_Spatial_Simplex_Updated_v3")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 system("caffeinate -i", wait=FALSE, ignore.stdout=TRUE, ignore.stderr=TRUE)
 
 source("04_R/03f_neutral_sim_core.r")

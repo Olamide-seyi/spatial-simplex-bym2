@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE: 04_R/03n_neutral_run_dgp1_lower.r
 # PURPOSE: Neutral simulation — DGP 1 (Simplex) LOWER-BOUNDARY outcomes
-#          Run on Laptop 1 (MacBook) after DGP1 boundary upper finishes
+#          Run on Machine A after DGP1 boundary upper finishes
 #
 # SCIENTIFIC RATIONALE:
 #   The simplex variance function V(mu) = mu^3*(1-mu)^3 is symmetric around
@@ -24,7 +24,8 @@
 # ESTIMATED RUNTIME: ~3-4 days
 # ==============================================================================
 
-setwd("~/Documents/PhD_Spatial_Simplex_Updated_v3")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+setwd("..")   # move up to project root
 system("caffeinate -i", wait=FALSE, ignore.stdout=TRUE, ignore.stderr=TRUE)
 
 source("04_R/03f_neutral_sim_core.r")

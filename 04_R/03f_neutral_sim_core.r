@@ -36,7 +36,7 @@
 #   4 covariates vs 20 — smaller design matrix, faster Stan gradients
 #   No complex categorical sampling (education, religion, travel time)
 #   Estimated ~5-8 min per rep vs ~25 min for applied simulation
-#   Full run: ~4-5 days on one laptop vs weeks for applied simulation
+#   Full run: ~4-5 days on a single machine vs weeks for applied simulation
 #
 # OUTPUTS (05_results/simulation/neutral/):
 #   neutral_coef_results_dgp[1/2/3].csv
@@ -44,9 +44,9 @@
 #   neutral_spatial_effects_dgp[1/2/3].csv
 #
 # TO RUN:
-#   source("04_R/03g_neutral_run_dgp1.r")   <- Laptop 1
-#   source("04_R/03h_neutral_run_dgp2.r")   <- Laptop 2
-#   source("04_R/03i_neutral_run_dgp3.r")   <- Laptop 3 or after DGP2
+#   source("04_R/03g_neutral_run_dgp1.r")   <- Machine A
+#   source("04_R/03h_neutral_run_dgp2.r")   <- Machine B
+#   source("04_R/03i_neutral_run_dgp3.r")   <- Machine C or after DGP2
 #
 # TO COMBINE:
 #   source("04_R/03j_neutral_combine_plot.r")
@@ -152,7 +152,7 @@ rbeta_true <- function(n, mu, phi_prec) {
 make_neutral_dataset <- function(q, obs_per_region, tau_true, phi_true,
                                  dgp_scenario, phi_prec=20) {
   N <- q * obs_per_region
-  
+
   # --- Spatial structure (identical to applied simulation) ---
   adj_i <- c(1:q, 1:q); adj_j <- c(2:q, 1, q, 1:(q-1))
   W_q   <- Matrix::sparseMatrix(i=adj_i, j=adj_j, x=1, dims=c(q,q))
@@ -162,7 +162,7 @@ make_neutral_dataset <- function(q, obs_per_region, tau_true, phi_true,
   Qs_q  <- Q_adj + 1e-5 * Matrix::Diagonal(q)
   Cs_q  <- Matrix::Cholesky(Qs_q, LDL=TRUE)
   rnorm_prec <- function(nr, cp) as.numeric(solve(cp, rnorm(nr)))
-  
+
   spatial_eff <- if (tau_true == 0) {
     rep(0, q)
   } else {
@@ -170,13 +170,13 @@ make_neutral_dataset <- function(q, obs_per_region, tau_true, phi_true,
     v_i <- rnorm(q)
     tau_true * (sqrt(phi_true)*u_s + sqrt(1-phi_true)*v_i)
   }
-  
+
   # --- Region-level ID only (no application-specific variables) ---
   regions_df <- data.frame(
     region_id   = 1:q,
     spatial_eff = spatial_eff
   )
-  
+
   # --- Observation-level: 4 generic covariates ---
   # x1, x4: continuous N(0,1) — drawn independently per observation
   # x2: binary Bernoulli(0.5) — drawn independently per observation
@@ -194,25 +194,25 @@ make_neutral_dataset <- function(q, obs_per_region, tau_true, phi_true,
       x3 = runif(N,   min=0, max=1),       # continuous uniform
       x4 = rnorm(N,   mean=0, sd=1)        # continuous
     )
-  
+
   # --- Design matrix: intercept + 4 generic covariates ---
   X <- model.matrix(~ 1 + x1 + x2 + x3 + x4, data=df)
   Z <- model.matrix(~ 1, data=df)
-  
+
   # Verify column names match BETA_TRUE_NEUTRAL
   stopifnot(all(colnames(X) == names(BETA_TRUE_NEUTRAL)))
   beta_true <- BETA_TRUE_NEUTRAL
-  
+
   # --- Generate outcome ---
   mu_true <- plogis(as.numeric(X %*% beta_true) + df$spatial_eff)
-  
+
   y_raw <- switch(as.character(dgp_scenario),
                   "1" = rsimplex_true(N, mu_true, rep(SIGMA2_TRUE, N)),
                   "2" = rbeta_true(N, mu_true, rep(phi_prec, N)),
                   "3" = rbeta_true(N, mu_true, rep(phi_prec, N))
   )
   df$y <- pmin(pmax(y_raw, 1e-6), 1-1e-6)
-  
+
   list(df=df, X=X, Z=Z, Q_adj=Q_adj,
        beta_true=beta_true, mu_true=mu_true,
        spatial_eff=spatial_eff, N=N, q=q)
@@ -225,31 +225,31 @@ make_neutral_dataset <- function(q, obs_per_region, tau_true, phi_true,
 run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
                                   spatial_label, tau_true, phi_true,
                                   q, obs_per_region, phi_prec=20) {
-  
+
   # Deterministic seed — reproducible across sessions
   # Offset by 9000 to avoid seed collision with applied simulation
   set.seed(rep_id * 1000 + dgp_scenario + 9000)
-  
+
   dgp_name <- dgp_labels[as.character(dgp_scenario)]
   cat(sprintf("  Rep %03d | DGP: %-12s | Sample: %-6s | Spatial: %s\n",
               rep_id, dgp_name, sample_label, spatial_label))
-  
+
   dat <- tryCatch(
     make_neutral_dataset(q, obs_per_region, tau_true, phi_true,
                          dgp_scenario, phi_prec),
     error=function(e) { cat("  Data gen error:", conditionMessage(e), "\n"); NULL })
   if (is.null(dat)) return(NULL)
-  
+
   df           <- dat$df
   X            <- dat$X; Z <- dat$Z; Q_adj <- dat$Q_adj
   beta_true    <- dat$beta_true
   spatial_true <- dat$spatial_eff
   N            <- dat$N
-  
+
   test_idx  <- sample(1:N, size=floor(0.15*N))
   train_idx <- setdiff(1:N, test_idx)
   Qt <- as(Matrix::t(Q_adj), "dgCMatrix")
-  
+
   stan_data <- list(
     N_train=length(train_idx), N_test=length(test_idx), Q_count=q,
     region_idx_train=df$region_id[train_idx],
@@ -261,7 +261,7 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
     Q_n=length(Qt@x), Q_x=as.vector(Qt@x),
     Q_v=as.integer(Qt@i+1L), Q_u=as.integer(Qt@p+1L)
   )
-  
+
   # ---- Spatial Bayesian model fitter ----
   fit_spatial <- function(mod, model_name) {
     tictoc::tic(quiet=TRUE)
@@ -275,18 +275,18 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
         NULL })
     t_info <- tictoc::toc(quiet=TRUE); elapsed <- t_info$toc - t_info$tic
     if (is.null(fit)) return(NULL)
-    
+
     bsumm    <- fit$summary("beta", mean,
                             ~quantile(.x, probs=c(0.05,0.25,0.75,0.95)))
     bias_vec <- bsumm$mean - beta_true
     cov90    <- as.integer(beta_true >= bsumm$`5%`  & beta_true <= bsumm$`95%`)
     cov50    <- as.integer(beta_true >= bsumm$`25%` & beta_true <= bsumm$`75%`)
-    
+
     sp_mean <- fit$summary("spatial_effect")$mean
     sp_cor  <- if (tau_true > 0) cor(spatial_true, sp_mean) else NA_real_
     tau_est <- fit$summary("tau")$mean
     phi_est <- fit$summary("phi")$mean
-    
+
     loo_val <- tryCatch(
       fit$loo()$estimates["elpd_loo","Estimate"], error=function(e) NA_real_)
     y_pred_mean  <- fit$summary("y_pred")$mean
@@ -295,11 +295,11 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
     crps_val     <- tryCatch(
       mean(scoringRules::crps_sample(df$y[test_idx], t(y_pred_draws))),
       error=function(e) NA_real_)
-    
+
     dsumm    <- fit$summary()
     pct_rhat <- mean(dsumm$rhat > 1.05,    na.rm=TRUE)*100
     pct_ess  <- mean(dsumm$ess_bulk < 400, na.rm=TRUE)*100
-    
+
     coef_rows <- data.frame(
       Model=model_name, DGP=dgp_name, Sample=sample_label,
       Spatial_Cfg=spatial_label, tau_true=tau_true, Rep=rep_id,
@@ -307,7 +307,7 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
       Post_Mean=bsumm$mean, Bias=as.numeric(bias_vec),
       CI90_Lo=bsumm$`5%`, CI90_Hi=bsumm$`95%`,
       Cover90=cov90, Cover50=cov50)
-    
+
     scalar_row <- data.frame(
       Model=model_name, DGP=dgp_name, Sample=sample_label,
       Spatial_Cfg=spatial_label, tau_true=tau_true, Rep=rep_id,
@@ -318,10 +318,10 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
       Tau_Bias=tau_est-tau_true, Phi_Bias=phi_est-phi_true,
       Pct_Rhat_Bad=pct_rhat, Pct_ESS_Bad=pct_ess,
       Wall_Sec=as.numeric(elapsed))
-    
+
     list(coef=coef_rows, scalar=scalar_row)
   }
-  
+
   # ---- Non-spatial simplex via gamlss ----
   # ---- Non-spatial simplex via gamlss ----
   fit_ns <- function(df, train_idx, test_idx) {
@@ -362,7 +362,7 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
     cov90 <- as.integer(beta_true >= lo90 & beta_true <= hi90)
     # predict will now find test_df_global successfully
     mu_pred <- tryCatch(
-      predict(fit_g, newdata=test_df_global, type="response", what="mu"), 
+      predict(fit_g, newdata=test_df_global, type="response", what="mu"),
       error=function(e) {
         cat("    gamlss predict error:", conditionMessage(e), "\n")
         rep(NA_real_, length(test_idx)) })
@@ -388,18 +388,18 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
     suppressWarnings(rm(list = c("train_df_global", "test_df_global"), envir = .GlobalEnv))
     list(coef=coef_rows, scalar=scalar_row)
   }
-  
+
   r1 <- fit_spatial(mod_sp_simplex, "Spatial_Simplex")
   r2 <- fit_spatial(mod_sp_beta,    "Spatial_Beta")
   r3 <- fit_ns(df, train_idx, test_idx)
-  
+
   results <- Filter(Negate(is.null), list(r1, r2, r3))
   if (length(results)==0) return(NULL)
-  
+
   spatial_out <- data.frame(
     DGP=dgp_name, Sample=sample_label, Spatial_Cfg=spatial_label,
     Rep=rep_id, Region=1:q, True_Eff=spatial_true)
-  
+
   list(
     coef    = dplyr::bind_rows(lapply(results, `[[`, "coef")),
     scalar  = dplyr::bind_rows(lapply(results, `[[`, "scalar")),
@@ -412,18 +412,18 @@ run_neutral_iteration <- function(rep_id, dgp_scenario, sample_label,
 # ==============================================================================
 
 run_neutral_simulation <- function(SCENARIO_SET, output_suffix) {
-  
+
   # Separate output folder to keep neutral and applied results distinct
   dir.create("05_results/simulation/neutral", showWarnings=FALSE)
-  
+
   coef_file    <- sprintf("05_results/simulation/neutral/neutral_coef_%s.csv",    output_suffix)
   scalar_file  <- sprintf("05_results/simulation/neutral/neutral_scalar_%s.csv",  output_suffix)
   spatial_file <- sprintf("05_results/simulation/neutral/neutral_spatial_%s.csv", output_suffix)
-  
+
   cat(sprintf("\n====== NEUTRAL SIM: DGP %s ======\n",
               paste(dgp_labels[as.character(SCENARIO_SET)], collapse=", ")))
   cat(sprintf("Output: %s\n\n", output_suffix))
-  
+
   total_reps <- length(SCENARIO_SET) * length(SPATIAL_CONFIGS) *
     length(SAMPLE_SIZES) * N_REPS
   # Count already completed reps across all scenario cells
@@ -437,20 +437,20 @@ run_neutral_simulation <- function(SCENARIO_SET, output_suffix) {
   start_time <- Sys.time()
   cat(sprintf("  Already completed: %d/%d reps\n  Resuming...\n\n",
               already_done, total_reps))
-  
+
   for (dgp_scen in SCENARIO_SET) {
     dgp_name <- dgp_labels[as.character(dgp_scen)]
     phi_prec <- dgp_phi_map[as.character(dgp_scen)]
-    
+
     for (sp_label in names(SPATIAL_CONFIGS)) {
       sp_cfg <- SPATIAL_CONFIGS[[sp_label]]
-      
+
       for (samp_label in names(SAMPLE_SIZES)) {
         samp_cfg <- SAMPLE_SIZES[[samp_label]]
-        
+
         cat(sprintf("\n===== DGP: %-12s | Spatial: %-6s | Sample: %s =====\n",
                     dgp_name, sp_label, samp_label))
-        
+
         # Auto-resume: detect completed reps
         start_rep <- 1
         if (file.exists(scalar_file)) {
@@ -479,7 +479,7 @@ run_neutral_simulation <- function(SCENARIO_SET, output_suffix) {
               phi_prec=phi_prec),
             error=function(e) {
               cat("  Rep error:", conditionMessage(e), "\n"); NULL })
-          
+
           if (!is.null(res)) {
             readr::write_csv(res$coef,    coef_file,
                              append=file.exists(coef_file))
@@ -488,7 +488,7 @@ run_neutral_simulation <- function(SCENARIO_SET, output_suffix) {
             readr::write_csv(res$spatial, spatial_file,
                              append=file.exists(spatial_file))
           }
-          
+
           completed <- completed + 1
           elapsed   <- max(as.numeric(difftime(Sys.time(),
                                                start_time, units="hours")), 1e-6)
@@ -500,7 +500,7 @@ run_neutral_simulation <- function(SCENARIO_SET, output_suffix) {
       }
     }
   }
-  
+
   cat(sprintf("\n\nNeutral simulation %s complete.\n", output_suffix))
   cat("Results in 05_results/simulation/neutral/\n")
   cat("Run 03j_neutral_combine_plot.r when all DGPs are done.\n\n")

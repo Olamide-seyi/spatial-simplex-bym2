@@ -1,8 +1,8 @@
 # Data License
 
-The processed and derived data files in `02_data/` (the cleaned Africa
-under-5-mortality dataset, the spatial adjacency structure, and the
-simulated/synthetic datasets) are released under the
+The data files in `02_data/` (the Africa under-5-mortality dataset, the
+spatial adjacency structure, and the World Bank source files) are released
+under the
 [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 This is separate from the [MIT License](LICENSE) that covers the code
