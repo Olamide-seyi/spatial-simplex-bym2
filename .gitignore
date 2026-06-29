@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Stan compiled binaries
+03_stan/*
+!03_stan/*.stan
+
+# Temporary files
+*.tmp
+*.log
